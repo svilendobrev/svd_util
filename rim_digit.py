@@ -4,7 +4,7 @@
 
 from __future__ import print_function, unicode_literals
 
-re_nomer = '(\d+|[ivxIVX]+)'
+re_nomer = r'(\d+|[ivxIVX]+)'
 
 rim10 = dict( I=1, II=2, III=3, IV=4, V=5, VI=6, VII=7, VIII=8, IX=9, X=10, )
 rim = dict(rim10)

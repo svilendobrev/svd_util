@@ -14,7 +14,7 @@ optz.help( '%prog [options] [numberlines] infile')
 
 optz.bool( 'hotshot',   help= 'load data as hotshot')
 optz.text( 'strip',     help= 'regexp to strip from filenames; replaced with .#')
-optz.text( 'rootstrip', default= '.*/(site-packages|python\d\.\d+)/',
+optz.text( 'rootstrip', default= r'.*/(site-packages|python\d\.\d+)/',
     help= 'regexp to strip from filenames; replaced with ##; defaults to %defaults', )
 optz.bool( 'withcalls', help= 'include call-stacks')
 optz.str( 'sortkey',  help= 'sort by: cumulative,ncalls,time ; default: time=internal/total-time', default= 'time')
@@ -33,6 +33,7 @@ def func_strip_path(func_name):
     #return os.path.basename(filename), line, name
 pstats.func_strip_path = func_strip_path
 Stats = pstats.Stats
+pstats.f8 = lambda x: '%9.6f' % x
 
 class mystats( Stats ):
     def __init__( self, *args ):
@@ -71,14 +72,13 @@ wc=0
 n =15
 
 pargs = []
-if not args:
-    pargs = ["_profile"]
-else:
-    for a in args:
+for a in args:
         if re.match( r'^\d+$',a):
             n=int(a)
         else:
             pargs.append(a)
+if not pargs:
+    pargs = ["_profile"]
 
 p = mystats( *pargs )
 p.withcalls = options.withcalls
